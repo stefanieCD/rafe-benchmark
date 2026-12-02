@@ -1,5 +1,50 @@
 # RAFE
 
+## Latest Submission Package (PVLDB Vol. 20 / VLDB 2027 EA&B)
+
+> **Note for Reviewers:** The latest submission-ready manuscript, LaTeX source bundle, and closed-loop validation script are listed below (superseding the earlier draft `paper.pdf` retained for archival continuity).
+
+| Artifact | Description | SHA-256 |
+| :--- | :--- | :--- |
+| [`PVLDB_Vol20_RAFE_manuscript-20261202.pdf`](./PVLDB_Vol20_RAFE_manuscript-20261202.pdf) | Submission manuscript (12 pages main text + references, PVLDB Vol. 20 format) | `ec4ad1284ec47f880034951aa4def4160644a64e35a989eec13dda5235860cf5` |
+| [`PVLDB_Vol20_RAFE_manuscript-20261202.zip`](./PVLDB_Vol20_RAFE_manuscript-20261202.zip) | Complete LaTeX source, tables, vector figures, and scaling/validation scripts | `43a01ab432a8184f31c38445327b977121624c3404f9aa5dc4bbd8cafc1d266d` |
+| [`validate_causal_abstention.py`](./validate_causal_abstention.py) | Standalone verification script for Section 5.6.3 (causal energy-gated abstention on committed replay snapshots) | `79fbbbebcd4b53456d60b31322b230ab75d97eb6b6bd854886cfa83e4cdbfe29` |
+
+### Quick Verification of New Systems & Closed-Loop Results
+
+1. **Causal Retrieval Scalability & Streaming Index Maintenance (Section 5.5, Figure 5).**
+   The manuscript ZIP already includes `retrieval_scaling_results.json` and `figures/retrieval_scaling.{pdf,png}`. To regenerate them, unzip and run:
+
+   ```bash
+   unzip PVLDB_Vol20_RAFE_manuscript-20261202.zip
+   cd PVLDB_Vol20_RAFE
+   python build_new_figures_and_scaling.py
+   ```
+
+   This measures exact post-filter, maturity-indexed pre-filter, 4×-duplicated deduplication, fixed PAA-32, adaptive high-recall PAA-64, and sub-microsecond streaming append maintenance across $N \in [10^{3}, 2 \times 10^{5}]$ real 512-step windows. Re-running the benchmark needs the method-14 input arrays at `<parent>/results/method14/inputs/{B,D,E,F}/`, where `<parent>` is the parent of `PVLDB_Vol20_RAFE/`. Those arrays are not redistributed in the ZIP; wall-clock timings will not bit-match across machines.
+
+2. **Causal Energy-Gated Abstention Closed-Loop Validation (Section 5.6.3).**
+   The script looks for portable replay bundles relative to the parent of the directory that contains `validate_causal_abstention.py`:
+
+   ```text
+   <parent>/output/rafe_tool_v020/rafe_generalization_bundle.tar.gz
+   <parent>/output/rafe_tool/rafe_expansion_bundle.tar.gz
+   ```
+
+   Public rebuilds are in the [generalization](https://github.com/stefanieCD/rafe-benchmark/releases/tag/generalization-bundle-20261126) and [expansion](https://github.com/stefanieCD/rafe-benchmark/releases/tag/expansion-bundle-20261127) Releases. Download `rafe_generalization_bundle-rebuild-20261126.tar.gz` and `rafe_expansion_bundle-rebuild-20261127.tar.gz`, then rename or symlink them to the filenames above. Then run:
+
+   ```bash
+   python validate_causal_abstention.py
+   ```
+
+   This writes `causal_abstention_results.json`, verifying strict per-origin causal gating
+
+   $$\hat{\lambda}_{t} = \mathrm{clip}\left(\sum_{\tau+H\le t} B_{\tau} / \sum_{\tau+H\le t} A_{\tau},\, 0,\, 1\right)$$
+
+   across Cohorts J and K ($H \in \{16, 64, 128\}$) and Cohorts B, D, E, F, and I ($H = 64$, rolling).
+
+---
+
 RAFE (Retrieval-Augmented Forecasting Evaluation) is a memory-aware benchmark for retrieval-augmented time series forecasting. It treats each method–memory pair as an experimental unit and controls physical rows, unique history records, reference slots, weight concentration, and temporal eligibility. RAFE integrates controlled memory interventions with forecast commitment, paired scoring, and portable replay. Its evaluations span forecasting methods and memory policies across domains, backbones, horizons, and sampling frequencies, providing empirical evidence and practical guidance for memory selection and forecaster design.
 
 This repository is the public source artifact for the VLDB 2027 / PVLDB

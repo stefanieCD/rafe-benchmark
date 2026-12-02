@@ -58,36 +58,37 @@ The published tool is **rafe-eval 0.2.0**.
 
 ## Downloads
 
-- [paper.pdf](./paper.pdf) — manuscript PDF rebuilt from the latest section
-  sources (13 pages; abstract 201 words).
-- [rafe-benchmark-source-20261126.tar.gz](./rafe-benchmark-source-20261126.tar.gz)
-  — slim source pack (code, paper sources, official 0.2.0 packages, figures,
-  and tables).
-- [generalization-bundle-20261126](https://github.com/stefanieCD/rafe-benchmark/releases/tag/generalization-bundle-20261126)
-  — GitHub Release with the rebuilt generalization archive of 539 verified
-  members, rafe-eval 0.2.0 portable snapshots, and the verification records.
+- [PVLDB_Vol20_RAFE_manuscript-20261202.pdf](./PVLDB_Vol20_RAFE_manuscript-20261202.pdf) — latest submission-ready manuscript (12 pages main text + references; PVLDB Vol. 20 format).
+- [PVLDB_Vol20_RAFE_manuscript-20261202.zip](./PVLDB_Vol20_RAFE_manuscript-20261202.zip) — latest LaTeX sources, tables, vector figures, and scaling/validation scripts.
+- [paper.pdf](./paper.pdf) — earlier archival draft (13 pages; superseded by `PVLDB_Vol20_RAFE_manuscript-20261202.pdf`).
+- [rafe-benchmark-source-20261126.tar.gz](./rafe-benchmark-source-20261126.tar.gz) — slim source pack (official `rafe-eval` 0.2.0 package, tests, and archival paper sources).
+- [generalization-bundle-20261126](https://github.com/stefanieCD/rafe-benchmark/releases/tag/generalization-bundle-20261126) — GitHub Release with the rebuilt generalization archive (539 verified members, `rafe-eval` 0.2.0 portable snapshots, and verification records).
+- [expansion-bundle-20261127](https://github.com/stefanieCD/rafe-benchmark/releases/tag/expansion-bundle-20261127) — GitHub Release with the rebuilt expansion archive and verification records.
 
 SHA256 of the files in this repository:
 
 ```
+ec4ad1284ec47f880034951aa4def4160644a64e35a989eec13dda5235860cf5  PVLDB_Vol20_RAFE_manuscript-20261202.pdf
+43a01ab432a8184f31c38445327b977121624c3404f9aa5dc4bbd8cafc1d266d  PVLDB_Vol20_RAFE_manuscript-20261202.zip
+79fbbbebcd4b53456d60b31322b230ab75d97eb6b6bd854886cfa83e4cdbfe29  validate_causal_abstention.py
 d83ba743f5d2a0648b90684d0af9a9f5ad3b0e6759906a443d2cc3645e8c7b82  paper.pdf
 700b328f645fb2c4ec575aec75fd841f1a7790862f5b4ec6a0e4eaf46f21b1b2  rafe-benchmark-source-20261126.tar.gz
 ```
 
-Checksums for the Release assets are in
+Checksums for the generalization Release assets are in
 [SHA256SUMS_v2.txt](https://github.com/stefanieCD/rafe-benchmark/releases/download/generalization-bundle-20261126/SHA256SUMS_v2.txt)
-on that Release (the original checksum file is also retained there).
+on that Release (the original checksum file is also retained there). Checksums for the expansion Release assets are in
+[SHA256SUMS.txt](https://github.com/stefanieCD/rafe-benchmark/releases/download/expansion-bundle-20261127/SHA256SUMS.txt).
 
 ### Publication status
 
 | Material | Status |
 | --- | --- |
-| Manuscript PDF and slim source pack | Published in this repository |
+| Latest PVLDB Vol. 20 manuscript PDF, LaTeX ZIP, and `validate_causal_abstention.py` | Published in this repository |
+| Slim `rafe-eval` 0.2.0 source pack and archival `paper.pdf` | Published in this repository |
 | Generalization bundle (539 verified members, 0.2.0 snapshots, verification records) | Published in [generalization-bundle-20261126](https://github.com/stefanieCD/rafe-benchmark/releases/tag/generalization-bundle-20261126) |
-| Expansion bundle | Import in progress |
+| Expansion bundle (rolling multi-cohort replay snapshots and verification records) | Published in [expansion-bundle-20261127](https://github.com/stefanieCD/rafe-benchmark/releases/tag/expansion-bundle-20261127) |
 | Earlier policy-evaluation archives (base / supplement) | Pending publication |
-
-Download links will be added here when those remaining packs are published.
 
 ## Extract and run the source pack
 
